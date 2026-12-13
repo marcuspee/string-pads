@@ -5,9 +5,9 @@ Warm string-ensemble pads, generated live on your device. No streaming, no subsc
 
 **[▶ Open the app](https://marcuspee.github.io/string-pads)**
 
-<!-- Add a screenshot here, e.g.:
-<p align="center"><img src="docs/screenshot.png" alt="Pad Player" width="640"></p>
--->
+
+<p align="center"><img src="string-pads.png" alt="Pad Player" width="640"></p>
+
 
 ---
 
