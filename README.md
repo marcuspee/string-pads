@@ -95,7 +95,8 @@ python3 -m http.server 8080
 
 ## Origin
 
-This was vibe coded in [Canva Code](https://www.canva.com/) and exported to be hosted here on GitHub Pages.
+This was vibe coded with [Cora](https://www.canva.com/canva-cora) and exported to be hosted here on GitHub Pages.
+It was cool seeing this come to life within Canva, and that it can export this to something like this! It even gave me a step-by-step plan on how to move it over to GitHub. 
 
 ## Feedback and contributions
 
