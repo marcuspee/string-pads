@@ -10,6 +10,21 @@ Warm string-ensemble pads, generated live on your device. No streaming, no subsc
 
 
 ---
+## Using it
+
+### In the browser
+Open **https://marcuspee.github.io/string-pads** and tap a key.
+
+### Install it as an app (recommended for performance use)
+Installing lets it run full-screen and offline.
+
+| Device | How to install |
+| --- | --- |
+| **iPhone / iPad** (Safari) | Tap **Share → Add to Home Screen** |
+| **Android** (Chrome) | Open the menu and choose **Install app** (or **Add to Home screen**) |
+| **Desktop** (Chrome / Edge) | Click the **install icon** at the right of the address bar |
+
+> Open the app once while online so it can save itself. After that it works with no connection.
 
 ## Why this exists
 
@@ -31,21 +46,6 @@ So this is a small, free pad player that does exactly that. It is free for any c
 - **Works offline.** Install it once and it runs with no connection.
 - **Private by design.** Settings and presets are stored on your device only. No tracking and no server.
 
-## Using it
-
-### In the browser
-Open **https://marcuspee.github.io/string-pads** and tap a key.
-
-### Install it as an app (recommended for performance use)
-Installing lets it run full-screen and offline.
-
-| Device | How to install |
-| --- | --- |
-| **iPhone / iPad** (Safari) | Tap **Share → Add to Home Screen** |
-| **Android** (Chrome) | Open the menu and choose **Install app** (or **Add to Home screen**) |
-| **Desktop** (Chrome / Edge) | Click the **install icon** at the right of the address bar |
-
-> Open the app once while online so it can save itself. After that it works with no connection.
 
 ### Controls
 
