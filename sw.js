@@ -1,5 +1,5 @@
 // Pad Player service worker: lets the app open and play with no connection.
-const VERSION = '2026-12-13.1';
+const VERSION = '2026-12-13.2';
 const APP = 'pad-player-' + VERSION;
 const FONTS = 'pad-player-fonts';
 const CORE = ['./', './index.html', './manifest.webmanifest'];
