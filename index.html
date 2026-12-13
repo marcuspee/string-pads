@@ -187,10 +187,10 @@ input[type=range]::-webkit-slider-thumb{width:clamp(16px,calc(var(--vh,1vh)*4.2)
 .tall .kbwrap{height:clamp(110px,calc(var(--vh,1vh)*27),300px)}
 /* sliders: thick track, big thumb, the whole row height is grabbable */
 .track{align-self:stretch;display:flex;flex-direction:column;justify-content:center;touch-action:none;cursor:pointer}
-input[type=range]{--th:clamp(32px,calc(var(--vh,1vh)*9.5),40px);height:var(--th);touch-action:none;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
-input[type=range]::-moz-range-track{height:10px;border-radius:10px}
-input[type=range]::-webkit-slider-thumb{width:var(--th);height:var(--th);margin-top:calc((10px - var(--th))/2);border-width:1px}
+input[type=range]{--th:clamp(35px,calc(var(--vh,1vh)*10.5),44px);height:var(--th);touch-action:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:13px;border-radius:13px;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:13px;border-radius:13px}
+input[type=range]::-webkit-slider-thumb{width:var(--th);height:var(--th);margin-top:calc((13px - var(--th))/2);border-width:1px}
 input[type=range]::-moz-range-thumb{width:var(--th);height:var(--th)}
 .track.grab input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(201,165,107,.22),0 3px 8px rgba(0,0,0,.55)}
 .ctl label{font-size:clamp(12px,calc(var(--vh,1vh)*2.1),15px)}
@@ -331,7 +331,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highli
     </section>
     <section class="card memory">
      <div class="head">
-      <span class="eyebrow">Memory</span><span class="hint">Tap to recall · hold to save</span>
+      <span class="eyebrow">Presets</span><span class="hint">Tap to recall · hold to save</span>
      </div>
      <div class="slots" id="slots"></div>
     </section>
@@ -502,7 +502,7 @@ function release(v,sec){if(v)fadeTo0(v,sec,from=>relCurve(from))}
 const kb=$('kb');const keys=[];
 const whites=NOTES.map((n,i)=>i).filter(i=>NOTES[i].length===1);
 whites.forEach(i=>{const d=document.createElement('div');d.className='key w';d.tabIndex=0;d.innerHTML=`<span class="lab">${NOTES[i][0]}</span><i class="glow"></i>`;d.dataset.i=i;kb.appendChild(d);keys[i]=d});
-NOTES.forEach((n,i)=>{if(n.length===1)return;const wi=whites.indexOf(i-1)+1;const d=document.createElement('div');d.className='key b';d.tabIndex=0;d.style.left=(wi/7*100)+'%';d.innerHTML=`<span class="lab">${n[0]}</span><span class="alt">${n[1]}</span><i class="glow"></i>`;d.dataset.i=i;kb.appendChild(d);keys[i]=d});
+NOTES.forEach((n,i)=>{if(n.length===1)return;const wi=whites.indexOf(i-1)+1;const d=document.createElement('div');d.className='key b';d.tabIndex=0;d.style.left=(wi/7*100)+'%';d.innerHTML=`<span class="lab">${n[0]}</span><i class="glow"></i>`;d.dataset.i=i;kb.appendChild(d);keys[i]=d});
 function unlockAudio(){if(!ctx)initAudio();if(ctx&&ctx.state!=='running'){const r=ctx.resume();if(r&&r.catch)r.catch(()=>{})}}
 ['pointerup','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})});
@@ -556,7 +556,7 @@ $('octV').onclick=()=>setOct(0);$('octDn').onclick=()=>setOct(state.oct-1);$('oc
 function renderOct(){const o=state.oct,v=$('octV');$('octN').textContent=o===0?'0':(o>0?'+1':'−1');v.classList.toggle('shift',o!==0);$('octDn').disabled=o<=-1;$('octUp').disabled=o>=1;v.disabled=o===0}
 function render(){renderOct();keys.forEach((k,i)=>k.classList.toggle('on',i===state.note));
   const on=state.note!==null;$('readout').classList.toggle('on',on);$('state').textContent=on?'Sounding':'Idle';
-  const kn=$('keyname');if(on){const n=NOTES[state.note];kn.innerHTML=n[0].replace('♯','<sup>♯</sup>');kn.classList.remove('idle');$('keysub').textContent=(n[1]?n[1]+' · ':'')+'string ensemble · '+n[0]+(3+state.oct);$('kbkey').textContent=n[0]}
+  const kn=$('keyname');if(on){const n=NOTES[state.note];kn.innerHTML=n[0].replace('♯','<sup>♯</sup>');kn.classList.remove('idle');$('keysub').textContent='string ensemble · '+n[0]+(3+state.oct);$('kbkey').textContent=n[0]}
   else{kn.textContent='—';kn.classList.add('idle');$('keysub').textContent='Choose a key to begin';$('kbkey').textContent='none'}
   $('fade').disabled=!on;renderSlots()}
 
@@ -618,7 +618,6 @@ document.querySelectorAll('.ctl .track').forEach(zone=>{
 });
 
 /* ---------- installed-app extras ---------- */
-// keep the screen awake while a note is sounding (a locked screen stops the audio)
 (function(){
   let lock=null;
   const want=()=>state.note!==null&&!document.hidden;
@@ -631,11 +630,9 @@ document.querySelectorAll('.ctl .track').forEach(zone=>{
   }
   setInterval(sync,1000);document.addEventListener('visibilitychange',sync);
 })();
-// works offline: register the service worker that saves the app on first visit
 if('serviceWorker' in navigator&&location.protocol==='https:'){
-  addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})});
+  addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{scope:'./'}).then(r=>r.update()).catch(()=>{})});
 }
-// small note when used without a connection, so it's clear it still works
 (function(){const n=document.createElement('div');n.className='offline-note';n.textContent='Offline · still playing';document.body.appendChild(n);
   const upd=()=>{n.classList.toggle('show',!navigator.onLine);if(!navigator.onLine)setTimeout(()=>n.classList.remove('show'),3000)};
   addEventListener('offline',upd);addEventListener('online',upd)})();
