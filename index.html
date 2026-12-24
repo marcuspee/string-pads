@@ -507,7 +507,7 @@ function unlockAudio(){if(!ctx)initAudio();if(ctx&&ctx.state!=='running'){const 
 ['pointerup','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})});
 kb.addEventListener('pointerdown',e=>{const k=e.target.closest('.key');if(k){e.preventDefault();toggle(+k.dataset.i)}});
-kb.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.i){e.preventDefault();e.stopPropagation();toggle(+e.target.dataset.i)}});
+kb.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.i){e.preventDefault();e.stopPropagation();if(!e.repeat)toggle(+e.target.dataset.i)}});
 
 let fading=null;
 function crossTo(i){initAudio();ctx.resume();cancelFade();if(voice)crossOut(voice,XF);voice=makeVoice(i,voice?XF:null);state.note=i;render()}
@@ -534,7 +534,7 @@ function renderSlots(){slotsEl.innerHTML='';state.presets.forEach((p,s)=>{const 
   const up=e=>{if(e&&e.target.closest&&e.target.closest('.clr'))return;clearTimeout(timer);fill.style.transition='none';fill.style.width='0';if(!held)recall(s)};
   b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',()=>{clearTimeout(timer);fill.style.transition='none';fill.style.width='0'});
   const clr=b.querySelector('.clr');if(clr){const doClear=e=>{e.preventDefault();e.stopPropagation();clearSlot(s)};clr.addEventListener('click',doClear);clr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')doClear(e)})}
-  b.addEventListener('keydown',e=>{if(e.target.classList.contains('clr'))return;if(e.key==='Enter'){e.preventDefault();e.shiftKey?storeSlot(s,b):recall(s)}});
+  b.addEventListener('keydown',e=>{if(e.target.classList.contains('clr'))return;if(e.key===' '){e.preventDefault();fadeOut()}else if(e.key==='Enter'){e.preventDefault();e.shiftKey?storeSlot(s,b):recall(s)}});
   slotsEl.appendChild(b)})}
 function storeSlot(s){if(state.note===null){flashHint('Play a key first, then hold to save');return}
   state.presets[s]={note:state.note,vol:state.vol,tone:state.tone,mot:state.mot,oct:state.oct};state.activeSlot=s;save();renderSlots();slotsEl.children[s].classList.add('saved')}
