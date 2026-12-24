@@ -560,8 +560,11 @@ function render(){renderOct();keys.forEach((k,i)=>k.classList.toggle('on',i===st
   else{kn.textContent='—';kn.classList.add('idle');$('keysub').textContent='Choose a key to begin';$('kbkey').textContent='none'}
   $('fade').disabled=!on;renderSlots()}
 
+// a mouse or touch press must not leave focus on a button, or the next Space would press it again instead of fading out.
+// Buttons reached with Tab keep focus, so Space and Enter still activate them.
+document.addEventListener('mousedown',e=>{if(e.target.closest('button')){e.preventDefault();document.activeElement?.blur()}});
 document.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey)return;const i=KEYMAP.indexOf(e.key.toLowerCase());
-  if(i>=0&&!(e.target.tagName==='INPUT')){toggle(i)}else if(e.code==='Space'&&!e.target.closest('.key,button')){e.preventDefault();fadeOut()}});
+  if(i>=0){toggle(i)}else if(e.code==='Space'&&!e.target.closest('.key,button')){e.preventDefault();fadeOut()}});
 
 /* scope */
 const cv=$('scope'),cx=cv.getContext('2d');let buf;
